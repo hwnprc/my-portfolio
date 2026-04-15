@@ -1,145 +1,116 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import NavScrolled from './components/NavScrolled'
+import FadeIn from './components/FadeIn'
+import AnimatedLink from './components/AnimatedLink'
+import HeroTitle from './components/HeroTitle'
+import ScrollToHash from './components/ScrollToHash'
+
 const projects = [
-  { id: '01', title: 'Milei Logos', category: 'AI / NLP', year: '2024', description: 'Multi-agent fact-checking pipeline for political speech.' },
-  { id: '02', title: 'Project Name', category: 'Web Design', year: '2024', description: 'Short description of the project and its context.' },
-  { id: '03', title: 'Project Name', category: 'Brand Identity', year: '2023', description: 'Short description of the project and its context.' },
-  { id: '04', title: 'Project Name', category: 'Data Visualization', year: '2023', description: 'Short description of the project and its context.' },
-  { id: '05', title: 'Project Name', category: 'Research', year: '2023', description: 'Short description of the project and its context.' },
-  { id: '06', title: 'Project Name', category: 'Engineering', year: '2022', description: 'Short description of the project and its context.' },
+  { id: '01', title: 'Logos: AI for Political Accountability', category: 'AI / Political Technology', year: '2026', country: 'Argentina', description: 'A multi-agent pipeline that parses political speech into logical claims, fact-checks each in parallel, and formalizes verdicts in predicate logic — built to interrogate Milei\'s economic arguments.', image: 'https://static01.nyt.com/images/2024/03/25/multimedia/25goni-ESP/21goni-wqfk-superJumbo.jpg?quality=75&auto=webp', href: '/projects/milei-logos' },
+  { id: '02', title: 'Nobody Can Stop Them', category: 'Digital Democracy / Civic Tech', year: '2024', country: 'Taiwan', description: 'How Taiwan built one of the world\'s most vibrant civic tech cultures — and what South Korea can learn from it. Based on 4 months in Taiwan, g0v hackathon participation, 50+ interviews, and the Plurality framework by Weyl & Tang.', image: 'https://images.newscientist.com/wp-content/uploads/2024/07/01154131/SEI_211161300.jpg?width=1674', href: '/projects/nobody-can-stop-them' },
+  { id: '03', title: 'Argentina Crypto Ecosystem', category: 'Economics / Crypto Research', year: '2025', country: 'Argentina', description: 'Argentina ranks among the world\'s top crypto-adopting countries — but field research reveals a structural illusion. Most users don\'t know they\'re on a blockchain. The technology has been adopted; trust has not transferred.', image: 'https://www.shutterstock.com/image-photo/one-hand-hold-bitcoin-btc-600nw-2199963807.jpg', href: '/projects/argentina-crypto' },
+  { id: '04', title: 'PoliType', category: 'Civic Tech / Political Science', year: '2025', country: 'Korea', description: 'Political identity is not a single axis. PoliType classifies your politics into 16 types across four independent dimensions — grounded in Moral Foundation Theory — built as both a console app and Android app.', image: 'https://media.istockphoto.com/id/1644251841/photo/tribal-politics.jpg?s=612x612&w=0&k=20&c=EBXuoAIqmb9T7DpT8JyyiPUGx_JbsY9xZ2dxXSi-n-0=', href: '/projects/politype' },
+  { id: '05', title: 'Deliberative Democracy: AI for Inclusive Participation', category: 'Digital Democracy / AI', year: '2024', country: 'Taiwan', description: 'Organized and moderated a Fireside Discussion on AI and deliberative democracy at the AI Consensus community — examining how AI tools like TTTC and Pol.is can scale citizen participation without flattening minority voices.', image: '/deliberative-democracy-2.jpg', href: '/projects/deliberative-democracy' },
+  { id: '06', title: 'Students @ AI Seoul Hackathon', category: 'Civic Tech / AI', year: '2025', country: 'Korea', description: 'Organized and led partner coordination for a 24-hour civic AI hackathon in Seoul. Brought in Code for Korea and Parti as challenge sponsors and co-designed challenge questions with their communities. 90 participants, 6 partner orgs, 1 overnight build.', image: '/hackathon-thumbnail.jpg', href: '/projects/aic-hackathon' },
 ]
 
-const writings = [
-  { title: 'On Designing for Clarity', date: 'Mar 2024', slug: '#' },
-  { title: 'The Case for Whitespace', date: 'Jan 2024', slug: '#' },
-  { title: 'Typography as Structure', date: 'Nov 2023', slug: '#' },
-]
 
 export default function Home() {
   return (
-    <div className="min-h-screen">
+    <div data-scroll-container className="h-screen overflow-y-scroll snap-y snap-mandatory scroll-smooth">
+      <ScrollToHash />
 
       {/* Nav */}
-      <nav className="sticky top-0 z-50 bg-white border-b border-black flex items-center justify-between px-8 md:px-16 h-14">
-        <span className="text-base font-bold tracking-tight">Haewon Park</span>
-        <ul className="flex gap-8">
-          {[
-            { label: 'About', href: '#about' },
-            { label: 'Projects', href: '#projects' },
-            { label: 'Writings', href: '#writings' },
-            { label: 'Contact', href: '#contact' },
-          ].map(({ label, href }) => (
-            <li key={label}>
-              <a href={href} className="text-xs uppercase tracking-widest">
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <NavScrolled links={[
+        { label: 'About', href: '#about' },
+        { label: 'Projects', href: '#projects' },
+        { label: 'Contact', href: '#contact' },
+      ]} />
 
       {/* Hero + About */}
-      <section id="about" className="px-8 md:px-16 pt-24 pb-32 border-b border-black">
-        <h1 className="text-[clamp(28px,4.5vw,64px)] font-bold leading-[0.95] tracking-tight mb-28">
-          Define problems with humanities.<br />Solve them with code.
-        </h1>
+      <section id="about" className="snap-start h-screen px-8 md:px-16 pt-24 pb-16 border-b border-black flex flex-col justify-center">
+        <HeroTitle />
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           <div className="md:col-span-8">
-            <p className="text-lg leading-loose">
-              <strong>Haewon Park</strong> — student at <a href="https://www.minerva.edu/" className="border-b border-black pb-px">Minerva University</a>, studying Art &amp; Humanities and Computer Science.<br />
-              Interested in digital democracy and the systems that shape how people think, decide, and connect.<br />
-              Define a problem. Solve it. Repeat — until I find the one worth everything.<br />
-              Lived and found problems in Seoul, Taipei, SF, and Buenos Aires.
-            </p>
+            <FadeIn delay={150}>
+              <p className="text-lg leading-loose">
+                <strong>Haewon Park</strong> — student at <a href="https://www.minerva.edu/" className="border-b border-black pb-px">Minerva University</a>, studying Art &amp; Humanities and Computer Science.<br />
+                Interested in digital democracy and the systems that shape how people think, decide, and connect.<br />
+                Define a problem. Solve it. Repeat — until I find the one worth everything.<br />
+                Lived and found problems in Seoul, Taipei, SF, and Buenos Aires.
+              </p>
+            </FadeIn>
           </div>
-
         </div>
       </section>
 
       {/* Projects */}
-      <section id="projects" className="px-8 md:px-16 pt-24 pb-32 border-b border-black">
+      <section id="projects" className="snap-start min-h-screen px-8 md:px-16 pt-24 pb-32 border-b border-black">
         <div className="flex items-baseline justify-between mb-16">
-          <p className="text-xs uppercase tracking-[0.2em] text-neutral-400">Selected Work</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-neutral-400">Projects</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
-          {projects.map((project) => (
-            <div key={project.id}>
-              {/* Thumbnail placeholder — replace with next/image */}
-              <div className="aspect-[4/3] bg-[#f2f2f2] mb-5 w-full" />
+          {projects.map((project) => {
+            const CardWrapper = project.href
+              ? ({ children }: { children: React.ReactNode }) => (
+                  <Link href={project.href!} className="group block">{children}</Link>
+                )
+              : ({ children }: { children: React.ReactNode }) => (
+                  <div>{children}</div>
+                )
 
-              <div className="flex items-baseline justify-between mb-1">
-                <span className="text-sm font-bold">{project.title}</span>
-                <span className="text-xs text-neutral-400 ml-4 shrink-0">{project.year}</span>
-              </div>
-              <p className="text-xs uppercase tracking-[0.15em] text-neutral-400 mb-2">
-                {project.category}
-              </p>
-              <p className="text-sm leading-relaxed text-neutral-600">
-                {project.description}
-              </p>
-            </div>
-          ))}
+            return (
+              <FadeIn key={project.id} delay={parseInt(project.id) * 60}>
+              <CardWrapper>
+                <div className="aspect-[4/3] bg-[#f2f2f2] mb-5 w-full relative overflow-hidden">
+                  {project.image && (
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  )}
+                </div>
+                <div className="flex items-baseline justify-between mb-1">
+                  <span className="text-base font-bold">{project.title}</span>
+                  <span className="text-xs text-neutral-400 ml-4 shrink-0">{project.country} · {project.year}</span>
+                </div>
+                <p className="text-xs uppercase tracking-[0.15em] text-neutral-400 mb-2">
+                  {project.category}
+                </p>
+                <p className="text-sm leading-relaxed text-neutral-600">
+                  {project.description}
+                </p>
+              </CardWrapper>
+              </FadeIn>
+            )
+          })}
         </div>
       </section>
 
-      {/* Writings */}
-      <section id="writings" className="px-8 md:px-16 pt-24 pb-32 border-b border-black">
-        <div className="flex items-baseline justify-between mb-16">
-          <p className="text-xs uppercase tracking-[0.2em] text-neutral-400">Writings</p>
-        </div>
-
-        <div>
-          {writings.map((post, i) => (
-            <a
-              key={post.slug + i}
-              href={post.slug}
-              className="flex items-baseline justify-between py-7 border-t border-black"
-            >
-              <div className="flex items-baseline gap-10">
-                <span className="text-xs text-neutral-400 w-5 shrink-0">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <span className="text-base">{post.title}</span>
-              </div>
-              <span className="text-xs text-neutral-400 ml-8 shrink-0">{post.date}</span>
-            </a>
-          ))}
-          <div className="border-t border-black" />
-        </div>
-      </section>
 
       {/* Contact */}
-      <section id="contact" className="px-8 md:px-16 pt-24 pb-32">
+      <section id="contact" className="snap-start h-screen px-8 md:px-16 pt-24 pb-32 flex flex-col justify-center">
+        <FadeIn>
         <p className="text-xs uppercase tracking-[0.2em] text-neutral-400 mb-20">Contact</p>
 
         <h2 className="text-[clamp(28px,4vw,56px)] font-bold leading-[0.95] tracking-tight mb-24">
           Let's Build<br />Together.
         </h2>
+        </FadeIn>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           <div className="md:col-span-3" />
           <div className="md:col-span-9">
-            <ul className="flex flex-col gap-3">
-              <li>
-                <a href="mailto:parkhaewon.co@gmail.com" className="text-sm border-b border-black pb-px">
-                  parkhaewon.co@gmail.com
-                </a>
-              </li>
-              <li>
-                <a href="https://www.linkedin.com/in/parkhaewon" className="text-sm border-b border-black pb-px">
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a href="https://github.com/hwnprc" className="text-sm border-b border-black pb-px">
-                  GitHub
-                </a>
-              </li>
-              <li>
-                <a href="https://x.com/hwnprc" className="text-sm border-b border-black pb-px">
-                  X
-                </a>
-              </li>
+            <ul className="flex flex-col gap-5">
+              <li><AnimatedLink href="mailto:parkhaewon.co@gmail.com" label="Email" /></li>
+              <li><AnimatedLink href="https://www.linkedin.com/in/parkhaewon" label="LinkedIn" external /></li>
+              <li><AnimatedLink href="https://github.com/hwnprc" label="GitHub" external /></li>
+              <li><AnimatedLink href="https://x.com/hwnprc" label="X" external /></li>
             </ul>
 
           </div>
